@@ -657,3 +657,78 @@ footer {
     display: none;
   }
 }
+
+/* Watercolor floral background: decorative artwork, no changes to content. */
+main {
+  position: relative;
+  isolation: isolate;
+  background-color: #fcf7ee;
+}
+
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  width: min(52%, 680px);
+  background-image: url("floral-background.webp");
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  pointer-events: none;
+  z-index: -1;
+  opacity: .88;
+}
+
+main::before {
+  left: 0;
+  background-position: left top;
+  mask-image: linear-gradient(to right, #000 0%, #000 43%, transparent 100%);
+}
+
+main::after {
+  right: 0;
+  background-position: right -280px;
+  mask-image: linear-gradient(to left, #000 0%, #000 43%, transparent 100%);
+}
+
+.hero {
+  background: linear-gradient(110deg, rgba(255,255,255,.42), rgba(252,250,246,.24) 54%, rgba(255,255,255,.30));
+}
+
+.therapy-section {
+  background: linear-gradient(135deg, rgba(255,255,255,.35), rgba(232,240,236,.35));
+}
+
+.section:nth-of-type(even):not(.therapy-section) {
+  background: rgba(252,250,246,.30);
+}
+
+.faq-section {
+  background: rgba(255,255,255,.50);
+}
+
+/* Replace the earlier abstract botanical shapes with the watercolor art. */
+.hero::before,
+.hero::after,
+.therapy-section::before,
+.therapy-section::after {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  main::before {
+    width: 100%;
+    opacity: .58;
+    mask-image: none;
+  }
+
+  main::after {
+    display: none;
+  }
+
+  .hero,
+  .therapy-section,
+  .faq-section {
+    background: rgba(255,255,255,.30);
+  }
+}
